@@ -74,6 +74,12 @@
 
 # Endpoints
 
+All endpoints are prefixed by the URL:
+
+https://website404.herokuapp.com/
+
+Authentication is done using HTTP Basic authentication using your provided credentials.
+
 ## Authors
 
 ### GET `/authors`
