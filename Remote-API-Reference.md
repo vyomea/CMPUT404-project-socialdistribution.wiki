@@ -35,7 +35,8 @@
     "comments": string,                 // URL of API endpoint for post's comments
     "published": string,                // ISO 8601 timestamp of when the post was published
     "visiblity": "PUBLIC" | "FRIENDS",  // who the post is visible to
-    "unlisted": boolean                 // whether this post should be shown in timeline
+    "unlisted": boolean,                // whether this post should be shown in timeline
+    "likeCount": number                 // number of likes on the post
 }
 ```
 
@@ -49,7 +50,8 @@
     "contentType": "text/markdown" // type of the comment content
                  | "text/plain"
     "comment": string,             // content of the comment
-    "published": string            // ISO 8601 timestamp of when the post was published
+    "published": string,           // ISO 8601 timestamp of when the comment was published
+    "likeCount": number            // number of likes on the comment
 }
 ```
 
