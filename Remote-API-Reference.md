@@ -401,38 +401,6 @@ Get a list of likes on the comment with ID `comment_id` on the post with ID `pos
 - **200**: successfully returned the list of likes
 - **404**: the author, post, or comment do not exist
 
-### POST `/authors/<author_id>/inbox`
-
-Like a post or comment by the author with the ID `author_id`.
-
-Requires authentication.
-
-#### Request
-
-##### URL
-
-| Name        | Type | Default  | Description                                         |
-| ----------- | ---- | -------- | --------------------------------------------------- |
-| `author_id` | UUID | required | the ID of the author of the post or comment to like |
-
-##### Body
-
-```
-Like // the like object containing the author making the like
-     // and a URL to the post or comment being liked
-```
-
-#### Response
-
-##### Body
-
-None.
-
-##### Status Code
-
-- **200**: the like was successfully added
-- **400**: the comment being liked was not authored by the author with ID `author_id`, or the post was already liked by the liking author
-- **404**: the author with ID `author_id` does not exist, or the post referenced by the `object` field does not exist
 
 ### GET `/authors/<author_id>/liked`
 
@@ -466,7 +434,11 @@ Get a list of public posts and comments that the author with ID `author_id` like
 
 ### POST `/authors/<author_id>/inbox`
 
-Send a post or follow request to the author with ID `author_id`.
+Send a post, comment, like, or follow request to the author with ID `author_id`.
+
+Sending a post requires that the author you are sending the post to follows you.
+
+Requires authentication.
 
 #### Request
 
@@ -479,7 +451,7 @@ Send a post or follow request to the author with ID `author_id`.
 ##### Body
 
 ```
-Post | FollowRequest // the item to be sent
+Post | Comment | Like | FollowRequest // the item to be sent
 ```
 
 #### Response
@@ -492,4 +464,5 @@ None.
 
 - **200**: the item was successfully sent
 - **400**: there is a problem with the sent item
-- **404**: the author does not exist
+- **401**: not authenticated, or insufficient permissions to send the item
+- **404**: the author or a referenced object in the item does not exist
