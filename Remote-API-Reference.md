@@ -6,10 +6,10 @@
 {
     "type": "author",
     "id": string,            // URL of API endpoint for information about the author
-    "url": string,           // URL to the author's profile page
+    "url": string,           // URL of API endpoint for information about the author
     "host": string,          // URL of the server the author is on
     "github": string?,       // URL of the author's GitHub profile
-    "profileImage": string?, // URL of the author's profile image
+    "profileImage": string?  // URL of the author's profile image
 }
 ```
 
