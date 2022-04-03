@@ -5,11 +5,11 @@
 ```
 {
     "type": "author",
-    "id": string,            // URL of API endpoint for information about the author
-    "url": string,           // URL of API endpoint for information about the author
-    "host": string,          // URL of the server the author is on
-    "github": string?,       // URL of the author's GitHub profile
-    "profileImage": string?  // URL of the author's profile image
+    "id": string,                 // URL of API endpoint for information about the author
+    "url": string,                // URL of API endpoint for information about the author
+    "host": string,               // URL of the server the author is on
+    "github": string | null,      // URL of the author's GitHub profile
+    "profileImage": string | null // URL of the author's profile image
 }
 ```
 
