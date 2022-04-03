@@ -313,6 +313,45 @@ Get a list of the comments on the post with `post_id` authored by the author wit
 - **200**: successfully returned the list of comments
 - **404**: the author or the post do not exist
 
+### POST `/authors/<author_id>/posts/<post_id>/comments`
+
+Post a comment on the post with `post_id` authored by the author with ID `author_id`.
+
+Requires authentication.
+
+#### Request
+
+##### URL
+
+| Name        | Type | Default  | Description                                             |
+| ----------- | ---- | -------- | ------------------------------------------------------- |
+| `author_id` | UUID | required | the ID of the author of the post to get the comments of |
+| `post_id`   | UUID | required | the ID of the post to get the comments of               |
+
+##### Body
+
+```
+{
+    "comment": string,              // the content of the comment
+    "contentType": "text/plain"     // the type of the comment content
+                 | "text/markdown",
+    "author": {
+        "id": string                // the URL of the API endpoint for the comment author
+    }
+}
+```
+
+#### Response
+
+##### Body
+None.
+
+##### Status Code
+
+- **200**: successfully posted the comment
+- **400**: the comment data is invalid
+- **404**: the author or the post do not exist
+
 ### GET `/authors/<author_id>/posts/<post_id>/comments/<comment_id>`
 
 Get information about the comment with ID `comment_id` on the post with ID `post_id` authored by the author with ID `author_id`.
@@ -434,7 +473,7 @@ Get a list of public posts and comments that the author with ID `author_id` like
 
 ### POST `/authors/<author_id>/inbox`
 
-Send a post, comment, like, or follow request to the author with ID `author_id`.
+Send a post, like, or follow request to the author with ID `author_id`.
 
 Sending a post requires that the author you are sending the post to follows you.
 
@@ -449,9 +488,39 @@ Requires authentication.
 | `author_id` | UUID | required | the ID of the author to send an item to |
 
 ##### Body
-
+For a post:
 ```
-Post | Comment | Like | FollowRequest // the item to be sent
+{
+    "type": "post",
+    "id": string,     // URL of the API endpoint for this post
+    "author": {
+        "id": string  // URL of the API endpoint of the author of this post
+    }
+}
+```
+
+For a like:
+```
+{
+    "type": "Like",
+    "object": string, // URL of the API endpoint for the post or comment being liked
+    "author": {
+        "id": string  // URL of the API endpoint for the author liking the post
+    }
+}
+```
+
+For a follow request:
+```
+{
+    "type": "Follow",
+    "object": {
+        "id": string  // URL of the API endpoint for the author that the author wants to follow
+    },
+    "actor": {
+        "id": string  // URL of the API endpoint for the author making the request
+    }
+}
 ```
 
 #### Response
